@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>URL Shortener</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main>
+    <h1>URL Shortener</h1>
+    <p>Paste a URL to get a short link.</p>
+    <form method="post" action="/shorten">
+      <input type="url" name="url" placeholder="https://example.com" value="{{.URL}}" required>
+      <button type="submit">Shorten</button>
+    </form>
+    {{if .Error}}
+      <div class="error">{{.Error}}</div>
+    {{end}}
+    {{if .ShortURL}}
+      <div class="result">
+        Short URL: <code>{{.ShortURL}}</code>
+      </div>
+    {{end}}
+  </main>
+</body>
+</html>
